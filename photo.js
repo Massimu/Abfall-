@@ -24,7 +24,7 @@
   $('photoAnalyze').textContent=tr('Analyze photo','Foto analysieren');
   $('photoClear').textContent=tr('Remove photo','Foto entfernen');
   $('photoCancel').textContent=tr('Cancel analysis','Analyse abbrechen');
-  $('photoPrivacy').textContent=tr('Photos stay on this device. The first analysis downloads a large AI model and needs internet. Browser storage may be cleared automatically. Suggestions can be wrong.','Fotos bleiben auf diesem Gerät. Bei der ersten Analyse wird ein großes KI-Modell heruntergeladen. Dafür ist Internet nötig. Der Browser kann gespeicherte Modelldaten löschen. Vorschläge können falsch sein.');
+  $('photoPrivacy').textContent=tr('The app discards its temporary photo after analysis and keeps only suggestions on screen. The first analysis downloads a large AI model and needs internet. Suggestions can be wrong.','Die App verwirft ihr vorübergehendes Foto nach der Analyse und zeigt nur Vorschläge an. Beim ersten Mal wird ein großes KI-Modell heruntergeladen. Dafür ist Internet nötig. Vorschläge können falsch sein.');
  }
  function status(en,de){$('photoStatus').textContent=tr(en,de)}
  function setBusy(v){busy=v;$('photoCancel').hidden=!v;if(!v){clearTimeout(watchdog);clearTimeout(deadline)}$('photoAnalyze').disabled=v;$('photoCamera').disabled=v;$('photoGallery').disabled=v;$('photoClear').disabled=v;$('photoProgress').hidden=!v}
@@ -89,7 +89,7 @@
      if(!busy)return;heartbeat();
      if(data.type==='progress'){$('photoProgress').value=data.progress;status('Downloading model file · '+Math.round(data.progress)+'%','Modelldatei wird geladen · '+Math.round(data.progress)+'%')}
      if(data.type==='status'&&data.stage==='analyzing'){$('photoProgress').removeAttribute('value');status('Analyzing on this device…','Analyse auf diesem Gerät…')}
-     if(data.type==='result'){setBusy(false);showMatches(data.matches)}
+     if(data.type==='result'){stop();clearImage();showMatches(data.matches)}
      if(data.type==='error')fail();
     };
     worker.onerror=()=>fail();
