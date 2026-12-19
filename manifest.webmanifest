@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Abfall Braunschweig",
-  "short_name": "Abfall",
+  "name": "AbfallKompass Braunschweig",
+  "short_name": "AbfallKompass",
   "description": "Bilingual household waste sorting guide for Braunschweig",
   "lang": "en",
   "start_url": "./",
