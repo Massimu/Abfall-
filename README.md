@@ -30,3 +30,12 @@ Suggestions are ranked among a limited set of examples. They can be wrong, espec
 
 Model: https://huggingface.co/Xenova/clip-vit-base-patch32
 Runtime: https://huggingface.co/docs/transformers.js/
+
+
+## Release checks
+
+Run `node --test tests/smoke.test.cjs` with Node.js 22. GitHub Actions runs the same checks on pushes and pull requests. These checks cover script syntax, guide references, manifest assets and the offline shell. They do not download or validate the AI model.
+
+For a real-device check, open the HTTPS Pages site, choose a photo, analyze it and open a suggested item. The initial model download can take several minutes. Cancel and retry to test recovery. Test offline only after the app shell and model have been cached. Browser storage may be evicted.
+
+The photo feature offers visual suggestions only. Confirm the item, material and condition using the guide before disposal. The model cannot reliably identify hazardous contents from a photograph.
