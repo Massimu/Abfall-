@@ -1,6 +1,6 @@
 // Update the cache whenever the app shell changes.
 const PREFIX='sortly-'+self.registration.scope+'-';
-const CACHE=PREFIX+'abfallkompass-photo-20261219';
+const CACHE=PREFIX+'abfallkompass-photo-recovery-20261219';
 const ASSETS=['./','./index.html','./photo.js','./photo-worker.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
@@ -20,3 +20,4 @@ self.addEventListener('fetch',event=>{
  }
  event.respondWith(caches.match(request).then(cached=>cached||fetch(request)));
 });
+
