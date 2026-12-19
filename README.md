@@ -4,13 +4,13 @@ An English/German installable web app for household waste sorting in Braunschwei
 
 ## Publish with GitHub Pages
 
-1. Create a new GitHub repository, for example `sortly-braunschweig`.
+1. Create a new GitHub repository, for example `Abfall-`.
 2. Upload **all contents** of this folder to the repository root, including `.nojekyll`, `index.html`, `manifest.webmanifest`, `sw.js` and the `icons` folder. Commit to `main`.
 3. Open **Settings → Pages → Build and deployment**.
 4. Choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 5. Wait for the Pages deployment to finish. GitHub displays the website address under Settings → Pages.
 
-Typical address: `https://<username>.github.io/sortly-braunschweig/`.
+Typical address: `https://<username>.github.io/Abfall-/`.
 
 On Android, open the published HTTPS address in Chrome and use Install app / Add to Home screen. On iPhone, open in Safari and use Share → Add to Home Screen. Visit once online and allow the app to finish loading before testing offline.
 
