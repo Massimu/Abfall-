@@ -21,3 +21,12 @@ Edit `index.html` and update the cache version in `sw.js` whenever the app shell
 ## Scope
 
 The guide is an independent, curated household tool for the city of Braunschweig. Check official ALBA guidance for unusual waste and current acceptance conditions. External source links require internet. GitHub Pages visibility and eligibility depend on your repository and plan. A public repository and public Pages site expose the app source and content to anyone.
+
+## Photo checking
+
+Choose **Check a photo** to take a picture or select an image. The browser resizes the image locally and runs CLIP in a Web Worker. Images are not uploaded or saved by the app. The first analysis downloads Transformers.js from jsDelivr and model files from Hugging Face. Downloads may be large and browser storage can be evicted. Offline analysis requires the runtime and model files to remain available in browser caches.
+
+Suggestions are ranked among a limited set of examples. They can be wrong, especially for mixed materials, contamination, batteries and chemicals. Confirm the item and use the guided check before disposal. The app does not infer a safe disposal route from the image alone.
+
+Model: https://huggingface.co/Xenova/clip-vit-base-patch32
+Runtime: https://huggingface.co/docs/transformers.js/
