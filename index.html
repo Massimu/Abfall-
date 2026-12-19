@@ -463,7 +463,7 @@ const originalOpen=openDetail;
 openDetail=function(id){
  originalOpen(id);
  if(!DATA.some(x=>x.id===id))return;
- recent=[id,...recent.filter(v=>v!==id)].slice(0,20);write('recent',recent);refresh();
+ recent=[id,...recent.filter(v=>v!==id)].slice(0,20);write('recent',recent);refresh();updateAdd();
 };
 let add=button('',()=>{if(!selected)return;let id=selected.id;basket=basket.includes(id)?basket.filter(v=>v!==id):[...basket,id];write('basket',basket);updateAdd();refresh()});
 add.id='basketAdd';el('save').parentElement.append(add);
