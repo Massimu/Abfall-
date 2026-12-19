@@ -42,7 +42,7 @@
  $('photoCamera').onclick=()=>$('photoCapture').click();
  $('photoGallery').onclick=()=>$('photoFile').click();
  $('photoClear').onclick=clearImage;
- $('photoCancel').onclick=()=>{stop();status('Analysis cancelled. You can try again.','Analyse abgebrochen. Du kannst es erneut versuchen.')};
+ $('photoCancel').onclick=()=>{stop();clearImage();status('Analysis cancelled. You can try again.','Analyse abgebrochen. Du kannst es erneut versuchen.')};
  async function loadImage(file){
   if(!file||busy)return;
   clearImage();const token=sequence;
@@ -97,7 +97,7 @@
    worker.postMessage({blob});
   }catch(e){fail()}
  };
- function fail(stalled=false){stop();if(stalled)status('Analysis stalled. Check your connection and retry, or use the guided check.','Analyse hängt. Verbindung prüfen und erneut versuchen oder die geführte Prüfung nutzen.');else status('Photo analysis could not start. Check your connection or try a newer browser. You can still use the guided check.','Fotoanalyse konnte nicht starten. Verbindung prüfen oder einen neueren Browser versuchen. Die geführte Prüfung bleibt verfügbar.');
+ function fail(stalled=false){stop();clearImage();if(stalled)status('Analysis stalled. Check your connection and retry, or use the guided check.','Analyse hängt. Verbindung prüfen und erneut versuchen oder die geführte Prüfung nutzen.');else status('Photo analysis could not start. Check your connection or try a newer browser. You can still use the guided check.','Fotoanalyse konnte nicht starten. Verbindung prüfen oder einen neueren Browser versuchen. Die geführte Prüfung bleibt verfügbar.');
  let b=document.createElement('button');b.className='secondary';b.textContent=tr('Guided check','Geführte Prüfung');b.onclick=()=>{dialog.close();startCheck()};$('photoMatches').replaceChildren(b)}
  labels();new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
