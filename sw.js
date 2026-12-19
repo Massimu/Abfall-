@@ -1,23 +1,53 @@
-// Update the cache whenever the app shell changes.
-const PREFIX='sortly-'+self.registration.scope+'-';
-const CACHE=PREFIX+'abfallkompass-photo-recovery-20261219';
-const ASSETS=['./','./index.html','./photo.js','./photo-worker.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
-self.addEventListener('install',event=>{
- event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
-});
-self.addEventListener('activate',event=>{
- event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
-});
-self.addEventListener('fetch',event=>{
- const request=event.request,url=new URL(request.url);
- if(request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
- if(request.mode==='navigate'){
-  event.respondWith(fetch(request).then(response=>{
-   if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put('./index.html',copy));}
-   return response;
-  }).catch(()=>caches.match('./index.html').then(r=>r||Response.error())));
-  return;
- }
- event.respondWith(caches.match(request).then(cached=>cached||fetch(request)));
-});
+// Cache only this app's shell. AI assets are managed separately by the browser runtime.
+const PREFIX = 'sortly-' + self.registration.scope + '-';
+const CACHE = PREFIX + 'abfallkompass-photo-release-20261219';
+const ASSETS = ['./', './index.html', './photo.js', './photo-worker.js',
+  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
+  './icons/maskable-512.png'];
 
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(ASSETS.map(asset => new Request(asset, {cache: 'reload'}))))
+      .then(() => self.skipWaiting())
+  );
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE)
+        .map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin ||
+      !url.href.startsWith(self.registration.scope)) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          try {
+            const cache = await caches.open(CACHE);
+            await cache.put('./index.html', response.clone());
+          } catch {
+            // A full cache must not prevent a successful online navigation.
+          }
+        }
+        return response;
+      } catch {
+        const cache = await caches.open(CACHE);
+        return (await cache.match('./index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    return (await cache.match(request)) || fetch(request);
+  })());
+});
