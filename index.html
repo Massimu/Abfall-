@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png"><title>Sortly · Braunschweig · Guided sorting</title>
+<link rel="apple-touch-icon" href="./icons/icon-192.png"><title>Abfall · Braunschweig · Guided sorting</title>
 <style>
 :root{color-scheme:light;--ink:#172e32;--muted:#526970;--bg:#f4f6f2;--line:#dce5df;--accent:#17694f;--white:#fff;--shadow:0 12px 32px #143b3010}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #309b7b;outline-offset:3px}a{color:var(--accent)}.wrap{width:min(1120px,100%);margin:auto;padding:0 24px}.top{background:#102b31;color:white}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:760;font-size:22px;letter-spacing:-.05em}.mark{width:36px;height:36px;border-radius:12px;background:#a5e5bb;color:#102b31;display:grid;place-items:center}.language{display:flex;background:#ffffff16;border:1px solid #ffffff30;border-radius:24px;padding:3px}.language button{border:0;background:none;color:#fff;padding:6px 12px;border-radius:20px;font-size:14px}.language button.on{background:#d9f6e2;color:#12382d;font-weight:700}
 .hero{background:radial-gradient(ellipse at 85% 30%,#245c54 0%,transparent 42%),#102b31;color:white;padding:28px 0 42px}.hero-grid{display:grid;grid-template-columns:1fr 250px;align-items:center;gap:20px}.eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff36;background:#ffffff0b;border-radius:30px;padding:4px 11px;color:#bce9cf;font-size:12px;font-weight:650;letter-spacing:.04em}.dot{width:8px;height:8px;border-radius:50%;background:#83dfac}h1{font-size:clamp(34px,6vw,65px);letter-spacing:-.065em;line-height:1.04;margin:15px 0 9px}h2,h3,p{margin:0}h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;line-height:1.2}.lead{color:#d2e6df;font-size:17px}.hero-art{width:100%;max-height:160px}#quick{margin-top:16px;background:#fff;color:var(--ink);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#quick .quick-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--tint);font-size:27px}#quick .quick-body{flex:1;min-width:120px}#quick strong{display:block;color:var(--label)}#quick small{display:block;color:var(--muted)}.searchbox{display:flex;align-items:center;gap:12px;background:white;border-radius:17px;padding:8px 13px 8px 18px;box-shadow:0 10px 24px #0002;margin-top:24px;color:var(--ink);border:2px solid transparent}.searchbox:focus-within{border-color:#8de2b5}.searchbox svg{width:23px;height:23px;flex-shrink:0}.searchbox input{width:100%;min-width:0;border:0;outline:none!important;font-size:19px;padding:8px 0;background:transparent;color:var(--ink)}.clear{border:0;background:#e8efeb;border-radius:50%;width:32px;height:32px;line-height:1}.examples{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;color:#d2e6df;font-size:13px}.examples button{border:1px solid #ffffff42;color:white;background:#ffffff0d;border-radius:20px;padding:5px 11px;font-size:13px}.examples button:hover{background:#ffffff25}
@@ -21,7 +21,7 @@ dialog{border:1px solid var(--line);border-radius:22px;padding:0;width:min(510px
 @media(max-width:440px){.brand{font-size:19px}.nav-actions{gap:4px}.install-button{padding:5px 8px}.language button{padding:5px 8px}}
 </style></head>
 <body>
-<div class="top"><div class="wrap nav"><div class="brand"><span class="mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M8 8l1 12h6l1-12M9 5h6M10 11v6M14 11v6"/></svg></span>Sortly</div><div class="nav-actions"><button id="installApp" class="install-button" type="button">Install app</button><div class="language" aria-label="Language"><button id="en">EN</button><button id="de">DE</button></div></div></div></div>
+<div class="top"><div class="wrap nav"><div class="brand"><span class="mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M8 8l1 12h6l1-12M9 5h6M10 11v6M14 11v6"/></svg></span>Abfall</div><div class="nav-actions"><button id="installApp" class="install-button" type="button">Install app</button><div class="language" aria-label="Language"><button id="en">EN</button><button id="de">DE</button></div></div></div></div>
 <section class="hero"><div class="wrap">
 <div class="hero-grid"><div><span class="eyebrow"><span class="dot"></span><span id="region">Braunschweig · Household guide</span></span><h1 id="title">Which bin is it?</h1><p class="lead" id="lead">Search any everyday item to find its local disposal route.</p></div>
 <svg class="hero-art" viewBox="0 0 250 155" aria-hidden="true"><ellipse cx="126" cy="139" rx="112" ry="12" fill="#071d20" opacity=".55"/>
@@ -381,14 +381,14 @@ Object.assign(notes,{
 });
 try{lang=localStorage.getItem('sortly-lang')==='de'?'de':'en'}catch(e){}render();
 </script>
-<dialog id="installHelp"><div class="modal"><div class="modal-top"><h2 id="installTitle">Install Sortly</h2><button class="close" id="closeInstall" aria-label="Close">×</button></div><p id="installText"></p><p class="muted" id="offlineText"></p></div></dialog>
+<dialog id="installHelp"><div class="modal"><div class="modal-top"><h2 id="installTitle">Install Abfall</h2><button class="close" id="closeInstall" aria-label="Close">×</button></div><p id="installText"></p><p class="muted" id="offlineText"></p></div></dialog>
 <script>
 let installPrompt=null;
 const installBtn=document.getElementById('installApp');
 function installLabels(){
  let de=document.documentElement.lang==='de';
  installBtn.textContent=de?'App installieren':'Install app';
- document.getElementById('installTitle').textContent=de?'Sortly installieren':'Install Sortly';
+ document.getElementById('installTitle').textContent=de?'Abfall installieren':'Install Abfall';
  document.getElementById('installText').textContent=de?'Auf Android in Chrome das Browsermenü öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Auf iPhone in Safari „Teilen“ und „Zum Home-Bildschirm“ wählen.':'On Android, open Chrome’s menu and choose Install app or Add to Home screen. On iPhone, use Share in Safari, then Add to Home Screen.';
  document.getElementById('offlineText').textContent=de?'Nach dem ersten vollständigen Online-Aufruf kann die App offline genutzt werden. Quellenlinks benötigen Internet.':'After the first complete online visit, the app can work offline. Source links require internet.';
 }
