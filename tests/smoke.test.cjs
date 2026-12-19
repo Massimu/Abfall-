@@ -11,7 +11,7 @@ test('all inline and external scripts parse', () => {
   for (const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     new vm.Script(match[1]);
   }
-  for (const file of ['photo.js', 'photo-worker.js', 'sw.js']) {
+  for (const file of ['photo.js', 'photo-worker.js', 'smart-guide.js', 'sw.js']) {
     new vm.Script(read(file));
   }
 });
@@ -27,7 +27,7 @@ test('photo candidates reference existing guide entries', () => {
 
 test('photo entry point and offline shell are connected', () => {
   assert.equal((html.match(/id="photoLaunch"/g) || []).length, 1);
-  assert.ok(html.includes('src="./photo.js?v=20261219r3"'));
+  assert.ok(html.includes('src="./photo.js?v=20261219r4"'));
   const sw = read('sw.js');
   for (const name of ['index.html', 'photo.js', 'photo-worker.js', 'manifest.webmanifest']) {
     assert.ok(sw.includes('./' + name), 'Missing cache asset ' + name);
