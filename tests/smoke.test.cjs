@@ -27,7 +27,7 @@ test('photo candidates reference existing guide entries', () => {
 
 test('photo entry point and offline shell are connected', () => {
   assert.equal((html.match(/id="photoLaunch"/g) || []).length, 1);
-  assert.ok(html.includes('src="./photo.js?v=20261219r2"'));
+  assert.ok(html.includes('src="./photo.js?v=20261219r3"'));
   const sw = read('sw.js');
   for (const name of ['index.html', 'photo.js', 'photo-worker.js', 'manifest.webmanifest']) {
     assert.ok(sw.includes('./' + name), 'Missing cache asset ' + name);
