@@ -1,6 +1,6 @@
-# Abfall 
+# AbfallKompass
 
-An English/German installable web app for household waste sorting in Braunschweig. Search, guided checks and favorites run in the browser. The app includes a web manifest and service worker for offline use.
+An English/German installable web app for household waste sorting in Braunschweig. Search, guided checks, favorites, a sorting checklist, recently viewed items and personal calendar exports run in the browser. Collection dates are entered manually from the official schedule. Calendar reminders depend on your calendar app. The app includes a web manifest and service worker for offline use.
 
 ## Publish with GitHub Pages
 
