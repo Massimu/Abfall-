@@ -8,18 +8,23 @@
  dialog.innerHTML='<div class="modal"><div class="modal-top"><span class="step-label">AI · AbfallKompass</span><button type="button" class="close" id="photoClose" aria-label="Close">×</button></div>'+
  '<h2 id="photoTitle"></h2><p id="photoIntro" class="muted"></p>'+
  '<div class="actions"><button type="button" class="primary" id="photoCamera"></button><button type="button" class="secondary" id="photoGallery"></button></div>'+
+ '<div id="liveCamera" hidden><video id="liveVideo" autoplay muted playsinline style="width:100%;max-height:300px;border-radius:12px;background:#102b31"></video><div class="actions"><button type="button" class="primary" id="liveSnap"></button><button type="button" class="secondary" id="liveStop"></button></div></div>'+
+ '<button type="button" class="secondary" id="deviceCamera" hidden></button>'+
  '<input hidden type="file" id="photoCapture" accept="image/*" capture="environment"><input hidden type="file" id="photoFile" accept="image/*">'+
  '<img id="photoPreview" alt="" hidden style="width:100%;max-height:250px;object-fit:contain;margin:14px 0;border-radius:12px;background:#edf2ee">'+
  '<div class="actions"><button type="button" class="primary" id="photoAnalyze" hidden></button><button type="button" class="secondary" id="photoClear" hidden></button><button type="button" class="secondary" id="photoCancel" hidden></button></div>'+
  '<p id="photoStatus" role="status" aria-live="polite"></p><progress id="photoProgress" max="100" hidden style="width:100%"></progress>'+
  '<div id="photoMatches"></div><p id="photoPrivacy" class="muted"></p></div>';
  document.body.append(dialog);
- let worker=null,blob=null,url=null,busy=false,sequence=0,watchdog=null,deadline=null;
+ let worker=null,blob=null,url=null,busy=false,sequence=0,watchdog=null,deadline=null,stream=null,cameraRequest=0;
  function labels(){
   launch.textContent=tr('📷 Check a photo','📷 Foto prüfen');
   $('photoTitle').textContent=tr('Identify waste by photo','Abfall per Foto erkennen');
   $('photoIntro').textContent=tr('Photograph one item on a plain background. Review the suggestions and confirm its material and condition.','Fotografiere einen Gegenstand vor einem ruhigen Hintergrund. Vorschläge prüfen und Material sowie Zustand bestätigen.');
-  $('photoCamera').textContent=tr('Take photo','Foto aufnehmen');
+  $('photoCamera').textContent=tr('Open live camera','Live-Kamera öffnen');
+  $('liveSnap').textContent=tr('Capture frame','Bild aufnehmen');
+  $('liveStop').textContent=tr('Stop camera','Kamera schließen');
+  $('deviceCamera').textContent=tr('Use device camera instead','Gerätekamera verwenden');
   $('photoGallery').textContent=tr('Choose image','Bild auswählen');
   $('photoAnalyze').textContent=tr('Analyze photo','Foto analysieren');
   $('photoClear').textContent=tr('Remove photo','Foto entfernen');
@@ -29,6 +34,7 @@
  function status(en,de){$('photoStatus').textContent=tr(en,de)}
  function setBusy(v){busy=v;$('photoCancel').hidden=!v;if(!v){clearTimeout(watchdog);clearTimeout(deadline)}$('photoAnalyze').disabled=v;$('photoCamera').disabled=v;$('photoGallery').disabled=v;$('photoClear').disabled=v;$('photoProgress').hidden=!v}
  function clearImage(){
+  stopCamera();
   sequence++;if(url)URL.revokeObjectURL(url);url=null;blob=null;
   $('photoPreview').removeAttribute('src');$('photoPreview').hidden=true;
   $('photoAnalyze').hidden=true;$('photoClear').hidden=true;$('photoMatches').replaceChildren();$('photoStatus').textContent='';
@@ -39,8 +45,41 @@
  launch.onclick=()=>{labels();dialog.showModal()};
  $('photoClose').onclick=()=>dialog.close();
  dialog.addEventListener('close',()=>{if(busy)stop();clearImage()});
- $('photoCamera').onclick=()=>$('photoCapture').click();
- $('photoGallery').onclick=()=>$('photoFile').click();
+ function stopCamera(){
+  cameraRequest++;
+  if(stream){stream.getTracks().forEach(track=>track.stop());stream=null}
+  $('liveVideo').srcObject=null;$('liveCamera').hidden=true;
+ }
+ $('liveStop').onclick=()=>{stopCamera();status('Camera stopped.','Kamera beendet.')};
+ $('deviceCamera').onclick=()=>{stopCamera();$('photoCapture').click()};
+ $('photoCamera').onclick=async()=>{
+  clearImage();stopCamera();const request=cameraRequest;
+  $('deviceCamera').hidden=true;
+  if(!navigator.mediaDevices?.getUserMedia){
+   $('deviceCamera').hidden=false;status('Live camera is unavailable. Use the device camera or choose an image.','Live-Kamera nicht verfügbar. Gerätekamera nutzen oder Bild auswählen.');return
+  }
+  status('Requesting camera access…','Kamerazugriff wird angefragt…');
+  try{
+   const next=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+   if(request!==cameraRequest||!dialog.open||busy){next.getTracks().forEach(t=>t.stop());return}
+   stream=next;$('liveVideo').srcObject=stream;$('liveCamera').hidden=false;
+   await $('liveVideo').play();
+   status('Frame one item, then capture. No video is recorded.','Einen Gegenstand ins Bild nehmen und aufnehmen. Es wird kein Video aufgezeichnet.');
+  }catch(e){
+   if(request!==cameraRequest)return;
+   stopCamera();$('deviceCamera').hidden=false;
+   status('Camera access unavailable. Use the device camera or choose an image.','Kein Kamerazugriff. Gerätekamera nutzen oder Bild auswählen.');
+  }
+ };
+ $('liveSnap').onclick=()=>{
+  const video=$('liveVideo');if(!video.videoWidth||!stream)return;
+  const canvas=document.createElement('canvas'),scale=Math.min(1,768/Math.max(video.videoWidth,video.videoHeight));
+  canvas.width=Math.max(1,Math.round(video.videoWidth*scale));canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
+  canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+  stopCamera();const token=cameraRequest;
+  canvas.toBlob(b=>{if(b&&dialog.open&&token===cameraRequest)loadImage(b)},'image/jpeg',0.9);
+ };
+ $('photoGallery').onclick=()=>{stopCamera();$('photoFile').click()};
  $('photoClear').onclick=clearImage;
  $('photoCancel').onclick=()=>{stop();clearImage();status('Analysis cancelled. You can try again.','Analyse abgebrochen. Du kannst es erneut versuchen.')};
  async function loadImage(file){
