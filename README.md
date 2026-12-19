@@ -1,0 +1,23 @@
+# Sortly Braunschweig
+
+An English/German installable web app for household waste sorting in Braunschweig. Search, guided checks and favorites run in the browser. The app includes a web manifest and service worker for offline use.
+
+## Publish with GitHub Pages
+
+1. Create a new GitHub repository, for example `sortly-braunschweig`.
+2. Upload **all contents** of this folder to the repository root, including `.nojekyll`, `index.html`, `manifest.webmanifest`, `sw.js` and the `icons` folder. Commit to `main`.
+3. Open **Settings → Pages → Build and deployment**.
+4. Choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+5. Wait for the Pages deployment to finish. GitHub displays the website address under Settings → Pages.
+
+Typical address: `https://<username>.github.io/sortly-braunschweig/`.
+
+On Android, open the published HTTPS address in Chrome and use Install app / Add to Home screen. On iPhone, open in Safari and use Share → Add to Home Screen. Visit once online and allow the app to finish loading before testing offline.
+
+## Updates
+
+Edit `index.html` and update the cache version in `sw.js` whenever the app shell changes. Commit both files. Existing installations pick up the new version after the service worker updates. Favorites are stored locally per browser and website origin.
+
+## Scope
+
+The guide is an independent, curated household tool for the city of Braunschweig. Check official ALBA guidance for unusual waste and current acceptance conditions. External source links require internet. GitHub Pages visibility and eligibility depend on your repository and plan. A public repository and public Pages site expose the app source and content to anyone.
