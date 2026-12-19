@@ -1,4 +1,4 @@
-# Sortly Braunschweig
+# Abfall 
 
 An English/German installable web app for household waste sorting in Braunschweig. Search, guided checks and favorites run in the browser. The app includes a web manifest and service worker for offline use.
 
