@@ -1,7 +1,7 @@
 // Cache only this app's shell. AI assets are managed separately by the browser runtime.
 const PREFIX = 'sortly-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'abfallkompass-photo-privacy-20261219r3';
-const ASSETS = ['./', './index.html', './photo.js?v=20261219r3', './photo-worker.js',
+const CACHE = PREFIX + 'abfallkompass-photo-privacy-20261219r4';
+const ASSETS = ['./', './index.html', './photo.js?v=20261219r4', './photo-worker.js','./smart-guide.js?v=20261219r4',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png'];
 
