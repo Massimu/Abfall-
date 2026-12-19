@@ -39,3 +39,9 @@ Run `node --test tests/smoke.test.cjs` with Node.js 22. GitHub Actions runs the 
 For a real-device check, open the HTTPS Pages site, choose a photo, analyze it and open a suggested item. The initial model download can take several minutes. Cancel and retry to test recovery. Test offline only after the app shell and model have been cached. Browser storage may be evicted.
 
 The photo feature offers visual suggestions only. Confirm the item, material and condition using the guide before disposal. The model cannot reliably identify hazardous contents from a photograph.
+
+## Live camera and source guidance
+
+Open the photo dialog and choose the live camera. The browser requests camera permission only on this action. Capture one frame, then analyze it. The stream is stopped on capture or close. The device camera and gallery remain available as fallbacks. The app does not record video or persist images. Browser or device camera apps may handle their own captures differently.
+
+Item details link to ALBA Braunschweig and city guidance. The expandable Germany-wide section provides general guidance from the Umweltbundesamt and federal bio-waste guidance. Collection rules can differ outside Braunschweig.
